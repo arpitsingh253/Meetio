@@ -2,11 +2,13 @@ import axios, { HttpStatusCode } from "axios";
 import { useState } from "react";
 import { Children } from "react";
 import { createContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
 
 export const AuthContext = createContext({});
 
 const client = axios.create({
-    baseURL:"localhost:8000/api/v1/users"
+    baseURL:"http://localhost:8000/api/v1/users"
 })
 
 export const AuthProvider= ({children})=>{
@@ -26,6 +28,21 @@ export const AuthProvider= ({children})=>{
                 return request.data.message;
             }
         }catch(err){
+           throw err;
+        }
+    }
+     
+    const handleLogin = async(username,password)=>{
+        try{
+          let request= await client.post("/login"<{
+            username:username,
+            password:password
+          });
+          if(request==HttpStatus.Ok){
+            localStorage.setItem("token",request.data.token);
+          }
+        }
+        catch(err){
            throw err;
         }
     }
