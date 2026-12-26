@@ -52,13 +52,17 @@ export default function Authentication() {
       try{
 
         if(formState==0){
-
+          let result=  await handleLogin(username,password)
         }
         if(formState==1){
-          let result= await handleRegister(name,username.password);
+          let result= await handleRegister(name,username,password);
           console.log(result);
+          setUsername("");
           setMessages(result);
           setOpen(true);
+          setError("");
+          setFormState(0);
+          setPassword("")
         }
       }catch(err){
 
@@ -114,6 +118,7 @@ export default function Authentication() {
                 fullWidth
                 id="username"
                 label="Full-name"
+                value={fullname}
                 name="username"
                 autoFocus
                 onChange={(e)=>setName(e.target.value)}
@@ -125,6 +130,7 @@ export default function Authentication() {
                 fullWidth
                 id="username"
                 label="Username"
+                value={username}
                 name="username"
                 autoFocus
                 onChange={(e)=>setUsername(e.target.value)}
@@ -136,6 +142,7 @@ export default function Authentication() {
                 name="password"
                 label="Password"
                 type="password"
+                value={password}
                 id="password"
                   onChange={(e)=>setPassword(e.target.value)}
               />

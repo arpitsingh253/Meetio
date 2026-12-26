@@ -24,7 +24,7 @@ export const AuthProvider= ({children})=>{
                 password: password
             })
 
-            if(request.status==HttpStatus.create){
+            if(request.status==HttpStatusCode.Created){
                 return request.data.message;
             }
         }catch(err){
@@ -38,7 +38,7 @@ export const AuthProvider= ({children})=>{
             username:username,
             password:password
           });
-          if(request==HttpStatus.Ok){
+          if(request==HttpStatusCode.Ok){
             localStorage.setItem("token",request.data.token);
           }
         }
@@ -49,7 +49,7 @@ export const AuthProvider= ({children})=>{
     const router = useNavigate();
 
     const data ={
-        userData,setUserData,handleRegister
+        userData,setUserData,handleRegister,handleLogin
     }
     return (
         <AuthContext.Provider value={data}>
