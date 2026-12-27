@@ -118,7 +118,6 @@ export default function Authentication() {
                 fullWidth
                 id="username"
                 label="Full-name"
-                value={fullname}
                 name="username"
                 autoFocus
                 onChange={(e)=>setName(e.target.value)}

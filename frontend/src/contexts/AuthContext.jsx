@@ -34,11 +34,11 @@ export const AuthProvider= ({children})=>{
      
     const handleLogin = async(username,password)=>{
         try{
-          let request= await client.post("/login"<{
+          let request= await client.post("/login",{
             username:username,
             password:password
           });
-          if(request==HttpStatusCode.Ok){
+          if(request.status==HttpStatusCode.Ok){
             localStorage.setItem("token",request.data.token);
           }
         }
