@@ -13,11 +13,15 @@ const login= async(req,res)=>{
     if(!user){
         return res.status(httpStatus.NOT_FOUND).json({message:"User not found"});
     }
-    if(  bcrypt.compare(password,user.password)){
+    let isPasscorrect= await  bcrypt.compare(password,user.password);
+    if( isPasscorrect ){
         let token = crypto.randomBytes(20).toString("hex");
         user.token=token;
         await user.save();
         return res.status(httpStatus.OK).json({message:"Login successful",token:token});
+    }
+    else{
+        return res.status(httpStatus.UNAUTHORIZED).json({message:"Invalid username or password"});
     }
    }
    catch(e){
