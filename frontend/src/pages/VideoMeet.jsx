@@ -1,5 +1,7 @@
-import React, { useRef, useState } from "react"
+import React, { useRef, useState, useEffect} from "react"
 import "../styles/videoComponent.module.css"
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
 
 const server_url ="http://localhost:8000";
 var  Connections={};
@@ -19,7 +21,7 @@ export default function VideoMeetComponent(){
 
     let [videoAvailable,setVideoAvailable]=useState(true);
 
-    let [audioAvailable,setaudioAvailable]=useState(true);x
+    let [audioAvailable,setaudioAvailable]=useState(true);
     let [video,setVideo]=useState();
     let [audio,setAudio]=useState();
     let [screen,setScreen]=useState();
