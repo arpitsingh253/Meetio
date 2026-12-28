@@ -8,7 +8,7 @@ var  Connections={};
 
 const peerConfigConnection={
     "iceServers":[
-        {"urls":"stun:stun.l.google.com.19302"}
+        {"urls":"stun:stun.l.google.com:19302"}
     ]
 }
 
@@ -37,7 +37,7 @@ export default function VideoMeetComponent(){
     const videoRef =useRef([]);
     let [videos,setvideo]=useState([]);
     useEffect(()=>{
-        getPermission=async ()=>{
+        const getPermission=async ()=>{
             try{
                 const videoPermission = await navigator.mediaDevices.getUserMedia({video:true});
                 if(videoPermission){
@@ -69,11 +69,12 @@ export default function VideoMeetComponent(){
                     }
                 }
             }
-            catch{
-
+            catch (err){
+                    console.log(err)
             }
-        }
-    })
+        };
+        getPermission();
+    },[]);
     return(
         <div>
             {askforUsername==true?
