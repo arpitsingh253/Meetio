@@ -34,13 +34,58 @@ export default function VideoMeetComponent(){
 
     const videoRef =useRef([]);
     let [videos,setvideo]=useState([]);
+    useEffect(()=>{
+        getPermission=async ()=>{
+            try{
+                const videoPermission = await navigator.mediaDevices.getUserMedia({video:true});
+                if(videoPermission){
+                    setVideoAvailable(true);
+                }
+                else{
+                    setVideoAvailable(false);
+                }
+                const audioPermission = await navigator.mediaDevices.getUserMedia({audio:true});
+                if(audioPermission){
+                    setaudioAvailable(true);
+                }
+                else{
+                    setaudioAvailable(false);
+                }
+                if(navigator.mediaDevices.getDisplayMedia){
+                    setscreenAvailable(true);
+                }
+                else{
+                    setscreenAvailable(false);
+                }
+                if(videoAvailable|| audioAvailable){
+                    const userMediaStream =await navigator.mediaDevices.getUserMedia({video : videoAvailable,audio: audioAvailable});
+                    if(userMediaStream){
+                        window.localStream = userMediaStream;
+                        if(localVideoRef.current){
+                            localVideoRef.current.srcObject =userMediaStream;
+                        }
+                    }
+                }
+            }
+            catch{
+
+            }
+        }
+    })
     return(
         <div>
             {askforUsername==true?
                 <div>
-
+             
+                 <h2>enter lobby</h2>
+                 <TextField id="outlined-basic" label="Username" value={username} onChange={e=>setUsername(e.target.value)} variant="outlined" />
+                    <Button variant="contained">Connect</Button>
+                    <div>
+                        <video ref={localVideoRef} autoPlay muted></video>
+                    </div>
                 </div>:
                 <>
+
                 </>
             }
         </div>
