@@ -15,7 +15,7 @@ let timeOnline = {};
         }
     });
     io.on("connection",(socket)=>{
-
+       console.log("something connected");
         socket.on("join-call",(path)=>{
            if(connections[path]==undefined){
             connections[path]=[];
@@ -51,7 +51,7 @@ let timeOnline = {};
                 messages[matchingRoom]=[];
             }
             messages[matchingRoom].push({"data": data, "sender": sender, "socket-id-sender": socket.id});
-            console.log("message",key,":",sender,data)
+            console.log("message",matchingRoom,":",sender,data)
 
             connections[matchingRoom].forEach((elem)=>{
                 io.to(elem).emit("chat-message",data,sender,socket.id);
