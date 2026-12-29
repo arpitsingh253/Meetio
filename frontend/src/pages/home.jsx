@@ -17,8 +17,9 @@ function HomeComponent(){
     return(
     <>
     <div className="navBar">
-        <div style={{display:"flex",alignItems:"center"}}>
-          <h2>Meetio</h2>
+        <div className="navHeader">
+            <img src='/MeetioLogo.png' alt='Meetio logo' />
+            <h2>Meetio</h2>
         </div>
         <div style={{display:"flex",alignItems:"center"}}>
             <IconButton onClick={
@@ -39,7 +40,7 @@ function HomeComponent(){
       <div className="meetContainer">
                 <div className="leftPanel">
                     <div>
-                        <h2>Providing Quality Video Call Just Like Quality Education</h2>
+                        <h2>Providing Quality Video Call </h2>
 
                         <div style={{ display: 'flex', gap: "10px" }}>
 
@@ -50,7 +51,7 @@ function HomeComponent(){
                     </div>
                 </div>
                 <div className='rightPanel'>
-                    <img srcSet='/logo3.png' alt="" />
+                    <img srcSet='/logo3.png' alt="logophoto" />
                 </div>
             </div>
     </>

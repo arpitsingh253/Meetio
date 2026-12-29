@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import "../App.css";
-import router from '../../../backend/src/routes/user.routes';
+
 
 export default function LandingPage() {
     const router =useNavigate();
@@ -9,25 +9,27 @@ export default function LandingPage() {
         <div className="landingPageContainer">
            <nav>
             <div className="navHeader">
+                <img src='/MeetioLogo.png' alt='Meetio logo'/>
                 <h2>Meetio</h2>
             </div>
             <div className="navList">
-              <p onClick={()=>{
+              <button className="guestBtn" onClick={()=>{
                router("/ahfl");
-              }}>Login as Guest</p>
-              <p onClick={()=>{
-                router("/auth")}}>Register</p>
+              }}>Login as Guest</button>
+
+              <button className="registerBtn" onClick={()=>{
+                router("/auth")}}>Register</button>
               
-             <div role='button' onClick={()=>{
+             <button className="loginBtn" role='button' onClick={()=>{
                 router("/auth")
-             }}><p>Login</p></div>
+             }}>Login</button>
             </div>
             
            </nav>
            <div className="landingMainContainer">
               <div>
-                <h1><span style={{color:"#FF9839"}}>Connect</span> to your love one</h1>
-                <p>Cover a distance by Meetio</p>
+                <h1><span style={{color:"#FF9839"}}>Connect</span> to your loved ones</h1>
+                <p>Cover a distance with Meetio</p>
                 <div role='button'>
                     <Link to={"/home"}>Get Started</Link>
                 </div>

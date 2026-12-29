@@ -1,7 +1,10 @@
 body{
    margin:0;
+    font-family: Arial, sans-serif;
 }
-
+.MuiPaper-root {
+    transition: box-shadow 0.3s ease;
+}
 
 .landingPageContainer{
     width: 100%;
@@ -67,4 +70,83 @@ body{
     height: 80vh;
     gap: 10vw;
     justify-content:center ;
+}
+.navList {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navList button {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.guestBtn {
+    background: transparent;
+    color: white;
+    border: 1px solid #7657F6;
+}
+
+.registerBtn {
+    background: #7657F6;
+    color: white;
+    border: 1px solid #7657F6;
+}
+
+.loginBtn {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+.navList button:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+.navHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navHeader img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.navHeader h2 {
+    display: block;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color:#7657F6;
+    visibility: visible;
+    opacity: 1;
+}
+.leftPanel{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 10%;
+}
+.rightPanel{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+.rightPanel img{
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
 }

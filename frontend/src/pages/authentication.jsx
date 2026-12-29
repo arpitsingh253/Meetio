@@ -73,44 +73,66 @@ export default function Authentication() {
 
   return (
     <ThemeProvider theme={defaultTheme}>
-      <Grid container component="main" sx={{ height: '100vh' }}>
+      <Grid container component="main" sx={{ 
+        minHeight:'100vh',
+        display: 'flex',
+        justifyContent:'center',
+        alignItems:'center',
+        background:'linear-gradient(135deg,#0B1020,#211447,#38206B)',
+        padding:2
+
+       }}>
         <CssBaseline />
         <Grid
           item
-          xs={false}
-          sm={4}
-          md={7}
+          xs={12}
+          sm={8}
+          md={5}
+          lg={4}
+          component={Paper}
+          elevation={10}
           sx={{
-            backgroundImage: 'url(https://source.unsplash.com/random?wallpapers)',
-            backgroundRepeat: 'no-repeat',
-            backgroundColor: (t) =>
-              t.palette.mode === 'light' ? t.palette.grey[50] : t.palette.grey[900],
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            borderRadius:4,
+            overflow:'hidden',
+            backgroundColor:'#FFFFFF',
+            maxWidth:'450px',
+            width:'100%'
           }}
-        />
-        <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
+        >
+    
           <Box
             sx={{
-              my: 8,
+              my: 4,
               mx: 4,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
             }}
           >
-            <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
+            <Avatar sx={{ m: 1, bgcolor: '#7657F6', width:55,height:55 }}>
               <LockOutlinedIcon />
             </Avatar>
-            <div>
-                <Button variant={formState==0 ? "contained":""} onClick={()=>{setFormState(0)}}>
+            <Typography
+                        component="h1"
+                        variant="h4"
+                        sx={{
+                            fontWeight: 700,
+                            color: '#211447',
+                            mb: 1
+                        }}
+              >
+                Meetio
+            </Typography>
+
+            <Box sx={{display:'flex',gap:2}}>
+                <Button variant={formState==0 ? "contained":"text"} onClick={()=>{setFormState(0)}}>
                     Sign in
                 </Button>
-                 <Button variant={formState==1 ? "contained":""} onClick={()=>{setFormState(1)}}>
+                 <Button variant={formState==1 ? "contained":"text"} onClick={()=>{setFormState(1)}}>
                     Sign up
                 </Button>
-            </div>
-            <Box component="form" noValidate sx={{ mt: 1 }}>
+            </Box>
+            <Box component="form" noValidate sx={{ mt: 2,width:'100%' }}>
                 {formState==1?
                 <TextField
                 margin="normal"
@@ -118,8 +140,9 @@ export default function Authentication() {
                 fullWidth
                 id="username"
                 label="Full-name"
-                name="username"
+                name="name"
                 autoFocus
+                value={name || ""}
                 onChange={(e)=>setName(e.target.value)}
               />:""
                 }
@@ -129,9 +152,9 @@ export default function Authentication() {
                 fullWidth
                 id="username"
                 label="Username"
-                value={username}
+                value={username||""}
                 name="username"
-                autoFocus
+                autoFocus={formState===0}
                 onChange={(e)=>setUsername(e.target.value)}
               />
               <TextField
@@ -141,21 +164,22 @@ export default function Authentication() {
                 name="password"
                 label="Password"
                 type="password"
-                value={password}
+                value={password||""}
                 id="password"
                   onChange={(e)=>setPassword(e.target.value)}
               />
-              <p style={{color:"red"}}>{error}</p>
+              <Typography sx={{color:'red',mt:1}} variant="body2">{error}</Typography>
               <Button
                 type="button"
                 fullWidth
                 variant="contained"
-                sx={{ mt: 3, mb: 2 }}
+                sx={{ mt: 3, mb: 2 ,py:1.5,backgroundColor:'#7657F6',borderRadius:2,fontWeight:600,'&:hover':{backgroundColor:'#6041DB'}}}
                 onClick={handleAuth}
               >
                 {formState==0? "Login":"Register"}
               </Button>
             </Box>
+          
           </Box>
         </Grid>
       </Grid>
@@ -163,6 +187,7 @@ export default function Authentication() {
         <Snackbar open={open}
          autoHideDuration={4000}
          message={messages}
+         onClose={()=>setOpen(false)}
          />
 
 
