@@ -1,8 +1,10 @@
-import React, { useState } from "react";
-import withAuth from "../utils/withAuth";
+import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import "../App.css"
-import { IconButton } from "@mui/material";
+import { IconButton, Button, TextField } from "@mui/material";
+import RestoreIcon from "@mui/icons-material/Restore";
+import withAuth from "../utils/withAuth";
+import { AuthContext } from "../contexts/AuthContext";
+import "../App.css";
 
 function HomeComponent(){
     let navigate = useNavigate();

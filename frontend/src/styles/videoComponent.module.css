@@ -43,7 +43,7 @@
     padding-inline: 20px;
 }
 
-.chatContainer {
+/* .chatContainer {
     position: relative;
     height: 100%;
 }
@@ -52,4 +52,24 @@
 .chattingArea {
     position: absolute;
     bottom: 0;
+} */
+ .chatContainer{
+    display: flex;
+    flex-direction: column;
+    height:100%;
+ }
+.chattingDisplay{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+}
+.chattingArea{
+    display: flex;
+    gap: 10px;
+    padding-bottom: 16px;
+}
+.chattingArea > div{
+    flex: 1;
+    min-width:0 ;
 }

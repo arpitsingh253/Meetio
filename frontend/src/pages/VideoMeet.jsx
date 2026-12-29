@@ -12,6 +12,7 @@ import ScreenShareIcon from '@mui/icons-material/ScreenShare';
 import StopScreenShareIcon from '@mui/icons-material/StopScreenShare'
 import ChatIcon from '@mui/icons-material/Chat'
 import server from '../environment';
+import Avatar from '@mui/material/Avatar';
 
 const server_url = server;
 
@@ -40,7 +41,7 @@ export default function VideoMeetComponent() {
 
     let [screen, setScreen] = useState();
 
-    let [showModal, setModal] = useState(true);
+    let [showModal, setModal] = useState(false);
 
     let [screenAvailable, setScreenAvailable] = useState();
 
@@ -422,7 +423,7 @@ export default function VideoMeetComponent() {
     const addMessage = (data, sender, socketIdSender) => {
         setMessages((prevMessages) => [
             ...prevMessages,
-            { sender: sender, data: data }
+            { sender: sender, data: data,socketId:socketIdSender }
         ]);
         if (socketIdSender !== socketIdRef.current) {
             setNewMessages((prevNewMessages) => prevNewMessages + 1);
@@ -460,7 +461,7 @@ export default function VideoMeetComponent() {
 
 
                     <div>
-                        <video ref={localVideoref} autoPlay muted></video>
+                        <video ref={localVideoref} autoPlay muted style={{ transform: "scaleX(-1)" }}></video>
                     </div>
 
                 </div> :
@@ -475,7 +476,7 @@ export default function VideoMeetComponent() {
 
                             <div className={styles.chattingDisplay}>
 
-                                {messages.length !== 0 ? messages.map((item, index) => {
+                                {/* { {messages.length !== 0 ? messages.map((item, index) => {
 
                                     console.log(messages)
                                     return (
@@ -484,7 +485,41 @@ export default function VideoMeetComponent() {
                                             <p>{item.data}</p>
                                         </div>
                                     )
-                                }) : <p>No Messages Yet</p>}
+                                }) : <p>No Messages Yet</p>}}  */}
+                                {messages.length !== 0 ? messages.map((item, index) => {
+                                   const isMine = item.socketId === socketIdRef.current;
+
+                                   return (
+                                           <div key={index} style={{
+                                               display: "flex",
+                                               flexDirection: isMine ? "row-reverse" : "row",
+                                               alignItems: "flex-start",
+                                               gap: "8px",
+                                               marginBottom: "16px"
+                                           }}>
+                                               <Avatar sx={{ width: 32, height: 32, bgcolor: isMine ? "#1976d2" : "#FF9839" }}>
+                                                   {item.sender.charAt(0).toUpperCase()}
+                                               </Avatar>
+
+                                               <div style={{ maxWidth: "70%", textAlign: isMine ? "right" : "left" }}>
+                                                   <div style={{ fontSize: "0.8rem", fontWeight: "bold" }}>{item.sender}</div>
+                                                   <div style={{
+                                                       display: "inline-block",
+                                                       marginTop: "4px",
+                                                       padding: "8px 12px",
+                                                       borderRadius: "12px",
+                                                       background: isMine ? "#d6eaff" : "#eeeeee",
+                                                       textAlign: "left",
+                                                       overflowWrap: "anywhere"
+                                                   }}>
+                                                       {item.data}
+                                                   </div>
+                                               </div>
+                                           </div>
+                                       )
+                                   }) : <p>No Messages Yet</p>}
+
+
 
 
                             </div>
@@ -523,7 +558,7 @@ export default function VideoMeetComponent() {
                     </div>
 
 
-                    <video className={styles.meetUserVideo} ref={localVideoref} autoPlay muted></video>
+                    <video className={styles.meetUserVideo} ref={localVideoref} autoPlay muted style={{ transform: screen === true ? "none" : "scaleX(-1)" }}></video>
 
                     <div className={styles.conferenceView}>
                         {videos.map((video) => (
