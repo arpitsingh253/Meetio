@@ -4,6 +4,12 @@ let connections ={};
 let messages ={};
 let timeOnline = {};
 
+export const isRoomActive =(code)=>{
+    return Object.keys(connections).some(
+        (room)=> new URL(room).pathbname ===1`${code}`
+    );
+};
+
  export const connectToSocket=(server)=>{
 
     const io = new Server(server,{
