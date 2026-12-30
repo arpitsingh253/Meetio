@@ -44,8 +44,9 @@ function VideoTile({name,stream,videoOn,audioOn,isMe,isScreen}){
               playsInline
               muted={isMe}
               style={{
-                objectFit:isScreen?"contain":"cover",
-                transform:isMe&& isScreen?"scaleX(-1)":"none",
+                objectFit:"contain",
+                objectPosition:"center",
+                transform:"none",
                 opacity:videoOn?1:0
               }}
             />
