@@ -41,7 +41,7 @@ export const isRoomActive =(code)=> Boolean (connections[`/${code}`]);
 
     socket.on("media-state",(state)=>{
         const user = users[socket.id];
-        if(!users||state)return;
+        if(!users||!state)return;
         user.audio=Boolean(state.audio);
         user.video=Boolean(state.video);
         user.screen=Boolean(state.screen);
