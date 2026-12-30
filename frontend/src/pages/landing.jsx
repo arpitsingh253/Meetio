@@ -14,7 +14,7 @@ export default function LandingPage() {
             </div>
             <div className="navList">
               <button className="guestBtn" onClick={()=>{
-               router("/ahfl");
+               router("/"+Math.random().toString(36).slice(2,8));
               }}>Login as Guest</button>
 
               <button className="registerBtn" onClick={()=>{

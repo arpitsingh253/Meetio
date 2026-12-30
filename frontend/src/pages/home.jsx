@@ -10,6 +10,9 @@ function HomeComponent(){
     let navigate = useNavigate();
     const [meetingCode,setMeetingCode]= useState("");
      const {addToUserHistory} = useContext(AuthContext);
+     const generateMeetingCode=()=>{
+        setMeetingCode(Math.random().toString(36).slice(2,8));
+     }
     let handleJoinVideoCall = async ()=>{
         await addToUserHistory(meetingCode)
        navigate(`/${meetingCode}`)
