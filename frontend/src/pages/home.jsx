@@ -49,7 +49,9 @@ function HomeComponent(){
 
                             <TextField onChange={e => setMeetingCode(e.target.value)} id="outlined-basic" label="Meeting Code" variant="outlined" />
                             <Button onClick={handleJoinVideoCall} variant='contained'>Join</Button>
-
+                            <TextField value={meetingCode} onChange={e => setMeetingCode(e.target.value)} id="outlined-basic" label="Meeting Code" variant="outlined" />
+                            <Button onClick={handleJoinVideoCall} variant='contained'>Join</Button>
+                            <Button onClick={generateMeetingCode} variant='outlined'>New Meeting</Button>
                         </div>
                     </div>
                 </div>
