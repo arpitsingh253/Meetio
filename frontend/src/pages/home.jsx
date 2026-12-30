@@ -9,14 +9,27 @@ import "../App.css";
 function HomeComponent(){
     let navigate = useNavigate();
     const [meetingCode,setMeetingCode]= useState("");
-     const {addToUserHistory} = useContext(AuthContext);
+     const {addToUserHistory,checkMeeting} = useContext(AuthContext);
      const generateMeetingCode=()=>{
         setMeetingCode(Math.random().toString(36).slice(2,8));
      }
     let handleJoinVideoCall = async ()=>{
-        await addToUserHistory(meetingCode)
-       navigate(`/${meetingCode}`)
+        const code = meetingCode.trim();
+        if(!code) return alert("Enter a meeting code");
+        try{
+            if(!(await checkMeeting(code)))return alert("Meeting not found");
+             await addToUserHistory(code)
+             navigate(`/${code}`)
+        }catch{
+            alert("Could not reach the server");
+        }
     }
+
+    const startNewMeeting = async() => {
+        const code =Math.random().toString(36).slice(2,8);
+        await addToUserHistory(code);
+        navigate(`/${code}`);
+    };
     return(
     <>
     <div className="navBar">
@@ -49,9 +62,7 @@ function HomeComponent(){
 
                             <TextField onChange={e => setMeetingCode(e.target.value)} id="outlined-basic" label="Meeting Code" variant="outlined" />
                             <Button onClick={handleJoinVideoCall} variant='contained'>Join</Button>
-                            <TextField value={meetingCode} onChange={e => setMeetingCode(e.target.value)} id="outlined-basic" label="Meeting Code" variant="outlined" />
-                            <Button onClick={handleJoinVideoCall} variant='contained'>Join</Button>
-                            <Button onClick={generateMeetingCode} variant='outlined'>New Meeting</Button>
+                            <Button onClick={startNewMeeting} variant='outlined'>New Meeting</Button>
                         </div>
                     </div>
                 </div>

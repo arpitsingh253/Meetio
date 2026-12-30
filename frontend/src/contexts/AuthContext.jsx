@@ -72,9 +72,13 @@ export const AuthProvider= ({children})=>{
             throw e;
         }
     }
+    const checkMeeting = async (code)=>{
+        const request = await client.get(`/check_meeting/${encodeURIComponent(code)}`);
+        return request.data.exists;
+    }
 
     const data ={
-         addToUserHistory,getHistoryOfUser,
+         addToUserHistory,getHistoryOfUser,checkMeeting,
         userData,setUserData,handleRegister,handleLogin,
     }
     return (
