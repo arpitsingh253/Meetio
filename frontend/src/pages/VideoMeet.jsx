@@ -46,7 +46,7 @@ function VideoTile({name,stream,videoOn,audioOn,isMe,isScreen}){
               style={{
                 objectFit:"contain",
                 objectPosition:"center",
-                transform:"none",
+                transform:isMe&& !isScreen?"scaleX(-1)":"none",
                 opacity:videoOn?1:0
               }}
             />

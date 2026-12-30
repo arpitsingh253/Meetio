@@ -66,7 +66,7 @@ export default function Authentication() {
         }
       }catch(err){
 
-        let message = (err.response.data.message);
+        let message = (err.response?.data?.message||"Server not reachable");
         setError(message);
       }
     }

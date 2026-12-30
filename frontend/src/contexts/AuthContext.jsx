@@ -41,6 +41,7 @@ export const AuthProvider= ({children})=>{
           });
           if(request.status==HttpStatusCode.Ok){
             localStorage.setItem("token",request.data.token);
+            router("/home");
           }
         }
         catch(err){

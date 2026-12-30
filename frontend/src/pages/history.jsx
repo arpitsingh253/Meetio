@@ -8,9 +8,10 @@ import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import HomeIcon from '@mui/icons-material/Home';
+import withAuth from '../utils/withAuth';
 
 import { IconButton } from '@mui/material';
-export default function History() {
+ function History() {
 
 
     const { getHistoryOfUser } = useContext(AuthContext);
@@ -52,6 +53,7 @@ export default function History() {
             }}>
                 <HomeIcon />
             </IconButton >
+            <h2>Meeting history</h2>
             {
                 (meetings.length !== 0) ? meetings.map((e, i) => {
                     return (
@@ -79,10 +81,11 @@ export default function History() {
 
                         </>
                     )
-                }) : <></>
+                }) : <p>No meeting yet</p>
 
             }
 
         </div>
     )
 }  
+export default withAuth(History);

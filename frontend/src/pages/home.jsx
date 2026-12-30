@@ -56,7 +56,7 @@ function HomeComponent(){
       <div className="meetContainer">
                 <div className="leftPanel">
                     <div>
-                        <h2>Providing Quality Video Call </h2>
+                        <h2>Start or join a meeting </h2>
 
                         <div style={{ display: 'flex', gap: "10px" }}>
 
