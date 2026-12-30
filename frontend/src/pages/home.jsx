@@ -10,9 +10,6 @@ function HomeComponent(){
     let navigate = useNavigate();
     const [meetingCode,setMeetingCode]= useState("");
      const {addToUserHistory,checkMeeting} = useContext(AuthContext);
-     const generateMeetingCode=()=>{
-        setMeetingCode(Math.random().toString(36).slice(2,8));
-     }
     let handleJoinVideoCall = async ()=>{
         const code = meetingCode.trim();
         if(!code) return alert("Enter a meeting code");
@@ -27,7 +24,10 @@ function HomeComponent(){
 
     const startNewMeeting = async() => {
         const code =Math.random().toString(36).slice(2,8);
-        await addToUserHistory(code);
+        try{
+            await addToUserHistory(code);
+        }
+        catch{}
         navigate(`/${code}`);
     };
     return(
@@ -60,7 +60,8 @@ function HomeComponent(){
 
                         <div style={{ display: 'flex', gap: "10px" }}>
 
-                            <TextField onChange={e => setMeetingCode(e.target.value)} id="outlined-basic" label="Meeting Code" variant="outlined" />
+                            <TextField onChange={e => setMeetingCode(e.target.value)}  onKeyDown={e=>e.key=="Enter"&&handleJoinVideoCall()}
+                            id="outlined-basic" label="Meeting Code" variant="outlined" />
                             <Button onClick={handleJoinVideoCall} variant='contained'>Join</Button>
                             <Button onClick={startNewMeeting} variant='outlined'>New Meeting</Button>
                         </div>

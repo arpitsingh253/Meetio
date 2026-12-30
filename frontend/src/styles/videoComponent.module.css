@@ -1,75 +1,243 @@
-.meetVideoContainer{
-    position: relative;
-    height: 100vh;
-    background: rgb(1, 4, 41);
+/* ---------- lobby ---------- */
+.lobby {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #010429 0%, #2b1b6b 55%, #7657F6 100%);
 }
-.meetUserVideo{
-   position: absolute;
-   bottom: 10vh;
-   height: 20vh;
-   width: auto;
-   left: 0; 
-   border-radius: 20px;
-}
-.buttonContainers{
-    position: absolute;
-    width: 100vw;
-    bottom: 0;
-    text-align: center;
-}
-.buttonContainers svg {
-    font-size: 3rem;
-}
-.conferenceView{
- display: flex;
-    
-    padding: 10px;
-    gap: 10px;
-}
-.conferenceView > video {
-    width: 40vw;
-    height: 20vh;
-    min-width: 30vw;
-    border-radius: 10px;
-}
-
-.chatRoom {
-    position: absolute;
-    height: 90vh;
-    right: 0;
+.lobbyCard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    width: 100%;
+    max-width: 1000px;
+    padding: 28px;
+    box-sizing: border-box;
     background: white;
-    border-radius: 10px;
-    width: 30vw;
-    padding-inline: 20px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
-
-/* .chatContainer {
+.preview {
+    flex: 3 1 360px;
     position: relative;
-    height: 100%;
-}
-
-
-.chattingArea {
-    position: absolute;
-    bottom: 0;
-} */
- .chatContainer{
+    height: 340px;
     display: flex;
     flex-direction: column;
-    height:100%;
- }
-.chattingDisplay{
+}
+.previewControls {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    gap: 10px;
+}
+.lobbyForm {
+    flex: 2 1 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+.lobbyForm h1,
+.lobbyForm p {
+    margin: 0;
+}
+.codeBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #f1eefe;
+    border: 1px dashed #7657F6;
+    border-radius: 12px;
+}
+.notice {
+    color: #e65100;
+    font-size: 0.9rem;
+}
+
+/* ---------- meeting ---------- */
+.meetVideoContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    background: rgb(1, 4, 41);
+}
+.topBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    color: white;
+}
+.main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    position: relative;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+/* every tile gets the same size */
+.conferenceView {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 10px;
+}
+.tile {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #1c1f45;
+    border-radius: 14px;
+}
+.tile video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.tileAvatar {
+    position: absolute !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.tileName {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 60%;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+}
+.tileName span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---------- bottom buttons ---------- */
+.buttonContainers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+}
+.control {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+}
+.controlOff {
+    color: white !important;
+    background: #d32f2f !important;
+}
+.endCall {
+    color: white !important;
+    background: #b71c1c !important;
+}
+
+/* ---------- people and chat panel ---------- */
+.sidePanel {
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    min-height: 0;
+    padding: 0 16px;
+    background: white;
+    border-radius: 14px;
+}
+.panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.panelBody {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-
 }
-.chattingArea{
+.person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+}
+.person span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+.message,
+.myMessage {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.myMessage {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+.message > div:last-child,
+.myMessage > div:last-child {
+    max-width: 75%;
+    font-size: 0.85rem;
+}
+.message p,
+.myMessage p {
+    width: fit-content;
+    margin: 4px 0 0;
+    padding: 8px 12px;
+    font-size: 1rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+    background: #eeeeee;
+    border-radius: 12px;
+}
+.myMessage p {
+    margin-left: auto;
+    background: #d6eaff;
+}
+.chattingArea {
     display: flex;
     gap: 10px;
-    padding-bottom: 16px;
+    padding: 10px 0 16px;
 }
-.chattingArea > div{
+.chattingArea > div {
     flex: 1;
-    min-width:0 ;
+    min-width: 0;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+    .sidePanel {
+        position: absolute;
+        inset: 0 10px;
+        width: auto;
+        z-index: 2;
+    }
+    .buttonContainers {
+        gap: 10px;
+    }
+    .preview {
+        height: 260px;
+        flex-basis: 100%;
+    }
+    .lobbyForm {
+        flex-basis: 100%;
+    }
 }
