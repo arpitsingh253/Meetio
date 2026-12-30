@@ -32,8 +32,8 @@ function HomeComponent(){
     };
     return(
     <>
-    <div className="navBar">
-        <div className="navHeader">
+    <div className="navBar" >
+        <div className="navHeader" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>
             <img src='/MeetioLogo.png' alt='Meetio logo' />
             <h2>Meetio</h2>
         </div>
